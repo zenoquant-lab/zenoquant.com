@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ZenoQuant Lab</title><meta name="description" content="ZenoQuant is an AI research lab working on inference, agents, agent security, evals, agents in finance, and quantum computing."><link rel="canonical" href="https://zenoquant.com/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><meta property="og:title" content="ZenoQuant Lab"><meta property="og:description" content="ZenoQuant is an AI research lab working on inference, agents, agent security, evals, agents in finance, and quantum computing."><meta property="og:type" content="website"><meta property="og:url" content="https://zenoquant.com/"><meta property="og:image" content="https://zenoquant.com/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050506"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Michroma&display=swap"><style>
+/* Layout: black page, one wide column; the hero is the living mark, then a question index. Deliberately single dark look. */
+:root{--bg:#050506;--panel:#0E0E11;--fg:#F4F5F7;--mut:#A9ADB5;--line:#2B2C31;--red:#FF2412;--redtext:#FF5A4C;--disp:"Michroma","Avenir Next",sans-serif;--body:"Instrument Sans","Avenir Next",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+.in{max-width:70rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:12px;background:#fff;color:#000;padding:.5rem;z-index:20}
+header .in{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:space-between;align-items:center;padding-block:1.2rem}
+.brand{display:flex;align-items:center;gap:.7rem;font:400 .95rem var(--disp);text-decoration:none}.brand img{width:34px;height:34px}
+nav{display:flex;flex-wrap:wrap;gap:.2rem clamp(.85rem,2vw,1.4rem);font-size:.95rem}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center;padding-block:1.5rem 4rem}
+.stage{position:relative;width:100%;max-width:33rem;aspect-ratio:1;justify-self:center}.stage>svg,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+h1,h2,h3,p{margin:0}h1{font:400 clamp(1.75rem,4vw,3.1rem)/1.15 var(--disp)}h2{font:400 clamp(1.15rem,2.4vw,1.6rem)/1.3 var(--disp);text-wrap:balance}
+.hero>div:last-child{display:grid;gap:1.4rem;min-width:0}.lead{font-size:1.2rem;color:var(--mut);max-width:34rem;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}.btn{display:inline-block;background:var(--fg);color:#050506;font:600 1rem var(--body);padding:.75rem 1.25rem;border:1px solid var(--fg);border-radius:3px;text-decoration:none;cursor:pointer}.btn.alt{background:none;color:var(--fg);border-color:var(--line)}.btn.alt:hover{border-color:var(--fg)}
+.rule{position:relative;height:26px;border-bottom:1px solid var(--line)}.rule i{position:absolute;bottom:0;width:1px;height:12px;background:var(--mut)}.rule b{position:absolute;right:0;bottom:0;width:2px;height:26px;background:var(--red)}
+section{padding-block:4.5rem}section .in,.split{display:grid;gap:2rem}.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.split p{max-width:62ch}.txt{display:grid;gap:1rem;min-width:0;align-content:start}.mut{color:var(--mut)}
+ul{list-style:none;margin:0;padding:0}.q li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 9.5rem;gap:.4rem 1.5rem;padding-block:1.35rem;border-top:1px solid var(--line);align-items:baseline}.q li:last-child{border-bottom:1px solid var(--line)}
+h3{font:600 1.1rem/1.35 var(--body)}.q p{color:var(--mut)}.st{font-size:.9rem;color:var(--mut)}.st.on{color:var(--redtext)}.st.on::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--red);margin-right:.55em}
+.big{font-size:clamp(1.6rem,4.6vw,3.2rem);line-height:1.15}.split3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 3rem}.log{background:var(--panel);border-block:1px solid var(--line)}
+.mail{font:400 clamp(1rem,3.4vw,1.7rem) var(--disp);overflow-wrap:anywhere}
+footer{padding-block:2.5rem;color:var(--mut);font-size:.92rem}footer .in{display:grid;gap:.6rem}footer p{max-width:75ch}
+@media (max-width:760px){.hero,.split,.split3{grid-template-columns:minmax(0,1fr)}.hero{padding-top:0}.q li{grid-template-columns:minmax(0,1fr)}section{padding-block:3rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><a class="skip" href="#research">Skip to research</a>
+<header><div class="in"><a class="brand" href="#top"><img src="icon.svg" alt="" width="34" height="34">ZENOQUANT</a><nav aria-label="Main"><a href="#vision">Vision</a><a href="#research">Research</a><a href="#method">Method</a><a href="#log">Lab log</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top"><div class="in hero"><div class="stage"><svg  id="sym" aria-hidden="true" focusable="false" viewBox="-14 -14 136 136"><defs><linearGradient id="u2a" x1="18" y1="18" x2="84" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset=".42" stop-color="#F2F3F5"/><stop offset=".56" stop-color="#8E8A8B"/><stop offset=".68" stop-color="#F01D0C"/><stop offset="1" stop-color="#FF2412"/></linearGradient><filter id="u2f" filterUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><feGaussianBlur stdDeviation="4.5"/></filter><filter id="u2g" filterUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><feGaussianBlur stdDeviation="1.3"/></filter><mask id="u2m" maskUnits="userSpaceOnUse" x="-30" y="-30" width="180" height="180"><rect x="-30" y="-30" width="180" height="180" fill="#fff"/><path transform="translate(50 50) rotate(42)" d="M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/></mask><linearGradient id="u2b" x1="-22" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A8D94"/><stop offset=".34" stop-color="#FFF"/><stop offset=".72" stop-color="#FFF"/><stop offset=".86" stop-color="#FF2412"/><stop offset="1" stop-color="#E01505"/></linearGradient></defs><g fill="none" stroke="url(#u2a)"><g filter="url(#u2f)"><circle cx="50" cy="50" r="36.5" stroke-width="11" opacity="0.6"/></g><g mask='url(#u2m)'><circle cx="50" cy="50" r="37.2" stroke-width="9.4" opacity="0.5"/><circle cx="50" cy="50" r="33.4" stroke-width="3" opacity="1"/><circle cx="50" cy="50" r="37.6" stroke-width="1.7" opacity="1"/><circle cx="50" cy="50" r="40.8" stroke-width="1.1" opacity="1"/><circle cx="50" cy="50" r="43.6" stroke-width="0.45" opacity="0.8"/></g></g><g transform="translate(50 50) rotate(42)"><path d="M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z" fill="#FFF" opacity=".55" filter="url(#u2f)"/><path d="M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z" fill="url(#u2b)"/><g transform="translate(-26 0) scale(0.78)"><path d="M0 0C2.2 -1.75 5.2 -1.85 8.2 -1.15L8.2 1.15C5.2 1.85 2.2 1.75 0 0Z" fill="#FFF"/><path d="M5 -1.55L9.4 -2.9L8.2 -.9ZM5 1.55L9.4 2.9L8.2 .9Z" fill="#FF2412"/></g></g></svg><canvas id="c" aria-hidden="true"></canvas></div>
+<div><h1 id="w">ZENOQUANT</h1><p class="lead">ZenoQuant is an AI research lab working on inference, agents, agent security, evals, agents in finance, and quantum computing.</p><div class="acts"><a class="btn" href="#research">See the questions</a><button class="btn alt" id="again" type="button">Replay the launch</button></div></div></div>
+<div class="in"><div class="rule" aria-hidden="true"><i style="left:50.000%"></i><i style="left:75.000%"></i><i style="left:87.500%"></i><i style="left:93.750%"></i><i style="left:96.875%"></i><i style="left:98.438%"></i><i style="left:99.219%"></i><i style="left:99.609%"></i><b></b></div></div>
+<section id="vision"><div class="in"><h2 class="big">Question everything. Prove what you can.</h2><div class="split3"><div class="txt"><h3>Ask</h3><p>We look for logical questions that are easy to state, hard to answer, and worth losing sleep over. A good one should make you stop and think.</p></div><div class="txt"><h3>Test</h3><p>We turn each question into something that can be measured, and we look as hard for the result that proves us wrong.</p></div><div class="txt"><h3>Publish</h3><p>We share what we find so others can repeat it, argue with it and take it further.</p></div></div></div></section>
+<section id="research"><div class="in"><h2>Six fields, six questions</h2><p class="mut">Inference leads, and evals run through everything. We keep a close eye on quantum computing as it develops, and plan small studies of our own.</p><ul class="q"><li><h3>Inference</h3><p>How well can a machine think under a deadline?</p><span class="st on">Lead field</span></li><li><h3>Agents</h3><p>When should an agent act, and when should it stop?</p><span class="st on">Core field</span></li><li><h3>Agent security</h3><p>Can an agent stay loyal when the world around it is trying to trick it?</p><span class="st on">Core field</span></li><li><h3>Evals</h3><p>How do we know a score means what it claims?</p><span class="st on">In every project</span></li><li><h3>Agents in finance</h3><p>What happens when many agents make decisions about money at the same time?</p><span class="st on">Core field</span></li><li><h3>Quantum computing</h3><p>How do we check an answer no ordinary computer can reproduce?</p><span class="st">Following closely</span></li></ul></div></section>
+<section id="method"><div class="in split"><h2>Halfway, then half again</h2><div class="txt"><p>Zeno argued that a runner can never finish a race, because half the distance always remains. Research feels like that. Each result closes part of the gap and shows what is left.</p><p>So we work in small steps and show them. We publish our code, our methods and the experiments that did not work. A claim goes out only after someone other than its author has tried to break it.</p><p class="mut">Our finance research uses simulations and paper trading only.</p></div></div></section>
+<section id="log" class="log"><div class="in split"><h2>Lab log</h2><div class="txt"><p>The lab opened in December 2026. We are choosing our first experiments and have not published results yet.</p><p class="mut">Entries will appear here as the work happens, including the failures.</p></div></div></section>
+<section id="contact"><div class="in split"><h2>Work with us</h2><div class="txt"><p>If one of these questions is yours too, write to us. Tell us which one, and what you would try first.</p><p><a class="mail" href="mailto:lab@zenoquant.com">lab@zenoquant.com</a></p></div></div></section></main>
+<footer><div class="in"><p>© 2026 ZenoQuant Lab</p><p>ZenoQuant Lab does not manage money, sell trading signals or give investment advice.</p></div></footer><script>
+const cv=document.getElementById("c"),g=cv.getContext("2d"),sym=document.getElementById("sym"),w=document.getElementById("w"),TAU=Math.PI*2;
+const N=120,RINGS=[33.4,32.6,34.2,37.6,37.2,40.8,41.1,43.6],END=6;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,seg=(t,a,b)=>cl((t-a)/(b-a));
+function size(){const d=Math.min(2,devicePixelRatio||1),s=Math.max(1,cv.clientWidth);if(cv.width!==Math.round(s*d)){cv.width=cv.height=Math.round(s*d)}}
+function draw(t){
+ size();const S=cv.width/136;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(S,0,0,S,14*S,14*S);
+ const born=ease(seg(t,0,1.1)),morph=ease(seg(t,1.9,3.2)),fly=ease(seg(t,3.25,4.15)),fin=seg(t,4.15,4.9);
+ sym.style.opacity=fin;cv.style.opacity=1-fin;w.style.opacity=.35+.65*seg(t,4.3,5.2);
+ if(fin>=1)return;
+ const lg=g.createLinearGradient(18,18,84,84);[[0,"#FFF"],[.42,"#F2F3F5"],[.56,"#8E8A8B"],[.68,"#F01D0C"],[1,"#FF2412"]].forEach(a=>lg.addColorStop(...a));
+ const spin=t*.55;g.lineWidth=.42+morph*.35;
+ for(let n=0;n<N;n++){
+  const on=cl(born*1.6-.6*n/N);if(!on)continue;
+  const a=TAU*n/N+spin,R=25*(1-morph),r=17+(RINGS[n%RINGS.length]-17)*morph,k=.5+.5*Math.cos(a-3.93);
+  g.beginPath();g.arc(50+R*Math.cos(a),50+R*Math.sin(a),Math.max(.1,r*(.2+.8*on)),0,TAU);
+  g.globalAlpha=on*(.14+.6*k*k)*(1-morph);g.strokeStyle="#FFF";g.stroke();
+  g.globalAlpha=on*morph*.22;g.strokeStyle=lg;g.stroke();
+ }
+ g.globalAlpha=morph;g.strokeStyle=lg;[[33.4,3],[37.6,1.7],[40.8,1.1],[43.6,.45]].forEach(([r,wd])=>{g.lineWidth=wd*morph;g.beginPath();g.arc(50,50,r,0,TAU);g.stroke()});
+ g.globalAlpha=1;
+ if(fly>0){
+  g.save();g.translate(50,50);g.rotate(42*Math.PI/180);
+  const x=64-90*fly;
+  const bl=g.createLinearGradient(-22,0,64,0);[[0,"#8A8D94"],[.34,"#FFF"],[.72,"#FFF"],[.86,"#FF2412"],[1,"#E01505"]].forEach(a=>bl.addColorStop(...a));
+  g.save();g.beginPath();g.rect(x+7,-20,90,40);g.clip();
+  const b=new Path2D("M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z");
+  g.strokeStyle="#050506";g.lineWidth=3;g.stroke(b);g.shadowColor="rgba(255,255,255,.7)";g.shadowBlur=22*S/4;g.fillStyle=bl;g.fill(b);g.restore();
+  const f=Math.sin(Math.PI*fly);if(f>.01){const fl=g.createRadialGradient(x+7,0,0,x+7,0,15);fl.addColorStop(0,"rgba(255,255,255,"+.95*f+")");fl.addColorStop(.25,"rgba(255,36,18,"+.7*f+")");fl.addColorStop(1,"rgba(255,36,18,0)");g.fillStyle=fl;g.fillRect(x-9,-16,32,32)}
+  g.translate(x,0);g.scale(.78,.78);g.fillStyle="#FFF";g.fill(new Path2D("M0 0C2.2 -1.75 5.2 -1.85 8.2 -1.15L8.2 1.15C5.2 1.85 2.2 1.75 0 0Z"));g.fillStyle="#FF2412";g.fill(new Path2D("M5 -1.55L9.4 -2.9L8.2 -.9ZM5 1.55L9.4 2.9L8.2 .9Z"));g.restore();
+ }
+}
+let raf=0;
+function play(){cancelAnimationFrame(raf);const t0=performance.now();(function step(now){const t=(now-t0)/1000;draw(Math.max(0,t));if(t<END)raf=requestAnimationFrame(step)})(t0)}
+document.getElementById("again").onclick=play;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)play();else draw(END);
+</script></body></html>
