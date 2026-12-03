@@ -1,0 +1,263 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thinking Slider</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://zenoquant.com/notes/001/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Give a small AI more or less time to think, and see its real recorded thinking and answer. ZenoQuant Lab.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Michroma&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one working column. Problem, slider and verdict on top; the model's own thinking
+   below it like an instrument readout; the population result and the proof follow. Single dark look (brand). */
+:root{
+ --bg:#050506;--panel:#0D0D10;--raise:#141418;--fg:#F4F5F7;--mut:#A9ADB5;--dim:#6E7179;--line:#26272C;
+ --red:#FF2412;--redtext:#FF5A4C;--ok:#E9EAEC;
+ --disp:"Michroma","Avenir Next",sans-serif;--body:"Instrument Sans","Avenir Next",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+ color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.55 var(--body)}
+.wrap{max-width:62rem;margin-inline:auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:2.2rem}
+.wrap>*{min-width:0}
+a{color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--dim)}a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font:400 .72rem/1 var(--disp);letter-spacing:.14em;color:var(--mut)}
+.eyebrow svg{width:26px;height:26px}
+h1{font:400 clamp(1.6rem,4.6vw,2.7rem)/1.18 var(--disp);margin:.9rem 0 .8rem;text-wrap:balance;letter-spacing:.01em}
+h2{font:400 1.05rem/1.3 var(--disp);letter-spacing:.04em;margin:0 0 .9rem}
+.lede{color:var(--mut);max-width:62ch;margin:0;font-size:1.06rem}
+.lede b{color:var(--fg);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{font:500 .85rem var(--body);background:none;color:var(--mut);border:0;padding:.55rem .9rem;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.nav{display:flex;align-items:center;gap:.4rem;font:500 .85rem var(--body);color:var(--mut)}
+.nav button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:4px;width:40px;height:40px;cursor:pointer;font-size:1rem}
+.nav span{min-width:7.5rem;text-align:center;font-variant-numeric:tabular-nums}
+.bench{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(1rem,3vw,1.8rem);display:grid;gap:1.4rem}
+.q{display:grid;gap:.35rem}
+.q small{font:400 .7rem/1 var(--disp);letter-spacing:.12em;color:var(--dim)}
+.expr{font:500 clamp(1.15rem,3.6vw,1.9rem)/1.3 var(--mono);overflow-wrap:anywhere}
+.expr.long{font:400 clamp(.92rem,2.2vw,1.05rem)/1.55 var(--mono);white-space:pre-wrap}
+.chance{color:var(--mut);font-size:.85rem;margin-left:.6rem}
+.key{color:var(--mut);font-size:.92rem}.key b{color:var(--fg);font:500 1em var(--mono)}
+.slide{display:grid;gap:.5rem}
+.slide label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.92rem;color:var(--mut)}
+.slide label output{font:500 1rem var(--mono);color:var(--fg)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--fg) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--fg) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--bg);margin-top:-9px;box-shadow:0 0 0 1px var(--red)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.ticks{display:grid;grid-template-columns:repeat(7,1fr);font:400 .72rem/1 var(--mono);color:var(--dim)}
+.ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cell{border:1px solid var(--line);border-radius:4px;background:none;color:var(--mut);padding:.45rem .25rem;font:500 .78rem/1.25 var(--mono);cursor:pointer;display:grid;gap:.15rem;text-align:center;min-width:0}
+.cell i{font-style:normal;font-size:.66rem;color:var(--dim)}
+.cell em{font-style:normal;overflow-wrap:anywhere;font-size:.74rem}
+.cell.ok{color:var(--fg);border-color:#55575E}.cell.ok em::before{content:"✓ "}
+.cell.no em::before{content:"✗ ";color:var(--redtext)}
+.cell[aria-current="true"]{outline:2px solid var(--red);outline-offset:1px}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem}
+.verdict .ans{font:500 clamp(1.4rem,4vw,2.1rem)/1.1 var(--mono)}
+.pill{font:600 .78rem/1 var(--body);letter-spacing:.06em;padding:.45rem .65rem;border-radius:3px;text-transform:uppercase}
+.pill.ok{background:var(--fg);color:var(--bg)}.pill.no{background:var(--red);color:#fff}
+.verdict .cost{color:var(--mut);font-size:.9rem;font-variant-numeric:tabular-nums}
+.mind{border-top:1px solid var(--line);padding-top:1.1rem;display:grid;gap:.6rem}
+.mind header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.85rem;color:var(--mut)}
+.mind header b{color:var(--fg);font-weight:600}
+.trace{max-height:22rem;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1rem;font:400 .82rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#D3D5DA}
+.trace .stop{display:block;margin-top:.8rem;padding-top:.6rem;border-top:1px dashed var(--red);color:var(--redtext);font-weight:500}
+.trace .fin{display:block;margin-top:.8rem;padding-top:.6rem;border-top:1px dashed #55575E;color:var(--mut)}
+.trace .empty{color:var(--dim)}
+.note{font-size:.85rem;color:var(--dim);margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.6rem}
+.chartwrap{overflow-x:auto}
+.chartwrap svg{width:100%;min-width:640px;height:auto;display:block}
+.grid line{stroke:var(--line)}
+svg text{fill:var(--mut);font:400 11px var(--mono)}
+svg .pt{fill:var(--fg);font:400 12px var(--disp);letter-spacing:.06em}
+svg .lab{fill:var(--fg);font:500 11px var(--body)}
+.tip{position:fixed;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:.45rem .6rem;font:400 .78rem/1.35 var(--body);max-width:17rem;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.85rem;color:var(--mut);margin-bottom:.6rem}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend svg{width:28px;height:10px}
+table{border-collapse:collapse;width:100%;font:400 .8rem var(--mono);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mut);font-weight:500}
+details summary{cursor:pointer;color:var(--mut);font-size:.9rem}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.facts li{display:grid;gap:.15rem}
+.facts b{font:400 .78rem var(--disp);letter-spacing:.06em}
+.facts span{color:var(--mut);font-size:.92rem}
+.tablewrap{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+ <header>
+  <div class="eyebrow"><svg viewBox="-14 -14 136 136" aria-hidden="true"><defs><linearGradient id="g" x1="18" y1="18" x2="84" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#8E8A8B"/><stop offset="1" stop-color="#FF2412"/></linearGradient></defs><circle cx="50" cy="50" r="36" fill="none" stroke="url(#g)" stroke-width="9"/><path transform="translate(50 50) rotate(42)" d="M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z" fill="#fff" stroke="#050506" stroke-width="3"/></svg>ZENOQUANT LAB · NOTE 001</div>
+  <h1>How long should a machine think?</h1>
+  <p class="lede">Drag the slider to give a small AI more or less time to think before it must answer. <b>Every word below is the model's real, recorded thinking</b>, and every answer is the one it actually gave. Nothing is simulated.</p>
+ </header>
+
+ <section class="bench" aria-label="Thinking slider">
+  <div class="controls">
+   <div class="seg" id="tasks" role="group" aria-label="Test"></div>
+   <div class="seg" id="models" role="group" aria-label="Model"></div>
+   <div class="seg" id="levels" role="group" aria-label="Difficulty"></div>
+   <div class="nav"><button id="prev" type="button" aria-label="Previous problem">‹</button><span id="pos">–</span><button id="next" type="button" aria-label="Next problem">›</button></div>
+  </div>
+  <div class="q"><small>PROBLEM</small><div class="expr" id="expr">Loading the recorded runs…</div><div class="key" id="key"></div></div>
+  <div class="slide">
+   <label for="budget"><span>Thinking time allowed</span><output id="bout" for="budget">–</output></label>
+   <input id="budget" type="range" min="0" max="6" step="1" value="3" aria-describedby="ticks">
+   <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+  <div class="verdict" aria-live="polite"><span class="ans" id="ans">–</span><span class="pill" id="pill" hidden></span><span class="cost" id="cost"></span></div>
+  <div><p class="note" style="margin-bottom:.45rem">Its answer at every setting. Select one to jump there.</p><div class="strip" id="strip"></div></div>
+  <div class="mind">
+   <header><span><b>What it was thinking</b> · up to the moment time ran out</span><span id="mindmeta"></span></header>
+   <div class="trace" id="trace" tabindex="0" aria-label="The model's recorded thinking"></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>ACROSS EVERY PROBLEM</h2>
+  <p class="lede" id="summarytext" style="margin-bottom:1rem"></p>
+  <ul class="facts" id="findings" style="margin-bottom:1.4rem"></ul>
+  <div class="tablewrap" style="margin-bottom:1.6rem"><table id="overview"></table></div>
+  <h2 id="charthead" style="font-size:.95rem">BY DIFFICULTY</h2>
+  <div class="legend" id="legend"></div>
+  <div class="chartwrap" id="chart"></div>
+  <details style="margin-top:1rem"><summary>Show the numbers as a table</summary><div class="tablewrap" style="margin-top:.8rem"><table id="table"></table></div></details>
+ </section>
+
+ <section class="grid2">
+  <div>
+   <h2>HOW IT WAS MEASURED</h2>
+   <ul class="facts">
+    <li><b>FRESH PROBLEMS</b><span>220 problems per model, generated by code from a fixed seed, so no model has seen them and anyone can recreate them: arithmetic (2, 4 or 6 operations), word problems, logic puzzles, code tracing and letter counting. Every answer is graded exactly by code, and every answer key was computed a second time, independently.</span></li>
+    <li><b>ONE THOUGHT, CUT AT EACH DEADLINE</b><span>The model thinks once with the most likely word at every step, which almost always gives the same output. Its thinking under a budget of 256 tokens is exactly the first 256 tokens of that run. We stop it there and make it answer.</span></li>
+    <li><b>NO WORKING AFTER THE BELL</b><span>The answer must be a single integer in a fixed format, so the model cannot keep reasoning after time is up.</span></li>
+    <li><b>ON A LAPTOP</b><span id="machine">Apple M1, 8 GB, through Ollama. Times are what this laptop took.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h2>WHAT THIS DOES NOT SHOW</h2>
+   <ul class="facts">
+    <li><b>SMALL MODELS, SIMPLE TASKS</b><span>Two small open models on five kinds of short problem with one exact answer. It says nothing yet about large models or open-ended questions.</span></li>
+    <li><b>SMALL SAMPLES</b><span>20 problems per level and model. The table gives counts and 95% intervals; differences inside the intervals are not findings.</span></li>
+    <li><b>ONE DECODING SETTING</b><span>Always picking the most likely word is not Qwen's recommended setting for thinking, and it can make models repeat themselves. Results with random sampling may differ.</span></li>
+    <li><b>NEARLY, NOT PERFECTLY, REPEATABLE</b><span>Re-runs matched exactly in every check but one: a long run on one logic puzzle changed where the model was torn between two phrasings. Its answers did not change. Another run of the same setup could differ on a few problems.</span></li>
+    <li><b>THINKING IS NOT PROOF OF THE REASON</b><span>The recorded thinking shows what the model wrote, not necessarily why it answered. Research has found reasoning models often leave out what actually drove their answer (Anthropic, 2025). Read the traces as evidence, not explanation.</span></li>
+    <li><b>ONLY LESS THINKING, NEVER MORE</b><span>We cut thinking short; we never forced a model to keep thinking after it chose to stop. Overthinking past that point is not tested here.</span></li>
+    <li><b>A 2,048-TOKEN CEILING</b><span id="capnote">Some hard problems were still being worked on when the ceiling was reached.</span></li>
+   </ul>
+  </div>
+ </section>
+ <section><h2>HOW WE CHECKED OUR OWN WORK</h2><ul class="facts" id="checks"><li><b>PENDING</b><span>Verification has not been run on this data yet.</span></li></ul></section>
+ <p class="note" id="prov"></p>
+ <p class="note">Code, raw data, every transcript and how to reproduce it on a laptop: <a href="https://github.com/zenoquant-lab/thinking-budget">github.com/zenoquant-lab/thinking-budget</a>. Every problem we found in our own work: <a href="https://github.com/zenoquant-lab/thinking-budget/blob/main/BUGS.md">BUGS.md</a>. <a href="/">ZenoQuant Lab</a></p>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LV=["easy","medium","hard"],tickLab=b=>b===0?"none":b>=1024?(b/1024)+"K":String(b);
+const fmt=n=>n==null?"no answer":Number(n).toLocaleString("en-US");
+let D,S={task:"arithmetic",model:null,level:"medium",i:0,b:4},drawn=null;
+function seg(el,items,key,label){el.textContent="";items.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=label(v);b.setAttribute("aria-pressed",String(S[key]===v));b.onclick=()=>{S[key]=v;if(key!=="b")S.i=Math.min(S.i,list().length-1);render()};el.append(b)})}
+const list=()=>D.models[S.model].problems.filter(p=>p.task===S.task&&p.level===S.level);
+const T=()=>D.tasks.find(t=>t.id===S.task);
+function render(){
+ if(!T().levels.includes(S.level))S.level=T().levels.includes("medium")?"medium":T().levels[0];
+ S.i=Math.max(0,Math.min(S.i,list().length-1));
+ const M=D.models[S.model],L=list(),p=L[S.i],B=D.budgets;
+ seg($("tasks"),D.tasks.map(t=>t.id),"task",t=>D.tasks.find(x=>x.id===t).label);
+ seg($("models"),Object.keys(D.models),"model",m=>D.models[m].label);
+ seg($("levels"),T().levels,"level",l=>l[0].toUpperCase()+l.slice(1));
+ if(drawn!==S.task)chart();
+ $("pos").textContent=`Problem ${S.i+1} of ${L.length}`;
+ if(!p){$("expr").textContent="No problems recorded at this level yet.";return}
+ const ex=$("expr");ex.textContent=p.question;ex.className="expr"+(p.task==="arithmetic"?"":" long");
+ $("key").innerHTML="";const k=document.createElement("span");k.append("Correct answer ");const kb=document.createElement("b");kb.textContent=fmt(p.answer);k.append(kb);if(p.chance){const c=document.createElement("span");c.className="chance";c.textContent=`A blind guess is right ${Math.round(p.chance*100)}% of the time.`;k.append(c)}if(p.repaired){const c=document.createElement("span");c.className="chance";c.textContent="Re-generated at each budget (see How we checked).";k.append(c)}$("key").append(k);
+ const r=$("budget");r.value=S.b;r.style.setProperty("--p",(S.b/6*100)+"%");
+ const b=B[S.b],used=p.used[S.b];
+ $("bout").textContent=b===0?"no thinking":`${b.toLocaleString("en-US")} tokens`;
+ $("ans").textContent=fmt(p.pred[S.b]);
+ const pill=$("pill");pill.hidden=false;pill.className="pill "+(p.ok[S.b]?"ok":"no");pill.textContent=p.ok[S.b]?"Correct":"Wrong";
+ $("cost").textContent=`thought for ${used.toLocaleString("en-US")} tokens · about ${p.secs[S.b]} s on this laptop`;
+ const st=$("strip");st.textContent="";
+ B.forEach((bb,j)=>{const c=document.createElement("button");c.type="button";c.className="cell "+(p.ok[j]?"ok":"no");c.setAttribute("aria-current",String(j===S.b));c.setAttribute("aria-label",`${tickLab(bb)}: answered ${fmt(p.pred[j])}, ${p.ok[j]?"correct":"wrong"}`);
+  const i=document.createElement("i");i.textContent=tickLab(bb);const e=document.createElement("em");e.textContent=fmt(p.pred[j]);c.append(i,e);c.onclick=()=>{S.b=j;render()};st.append(c)});
+ const tr=$("trace");tr.textContent="";
+ if(used===0){const s=document.createElement("span");s.className="empty";s.textContent="No thinking allowed. It had to answer straight away.";tr.append(s)}
+ else{tr.append(document.createTextNode(p.thinking.slice(0,p.ends[S.b])));
+  const s=document.createElement("span");
+  if(p.natural_stop&&used>=p.natural_tokens){s.className="fin";s.textContent=`■ It finished thinking on its own after ${p.natural_tokens.toLocaleString("en-US")} tokens.`}
+  else{s.className="stop";const left=p.natural_stop?p.natural_tokens-used:null;s.textContent=`■ Time's up after ${used.toLocaleString("en-US")} tokens. `+(left?`It wanted ${left.toLocaleString("en-US")} more.`:`It was still thinking at the ${B[6].toLocaleString("en-US")}-token ceiling.`)}
+  tr.append(s);tr.scrollTop=tr.scrollHeight}
+ $("mindmeta").textContent=p.natural_stop?`finishes on its own at ${p.natural_tokens.toLocaleString("en-US")} tokens`:`still thinking at the ${B[6].toLocaleString("en-US")}-token ceiling`;
+}
+function chart(){
+ drawn=S.task;
+ const ms=Object.keys(D.models),B=D.budgets,sty=[["#A9ADB5","6 5"],["#FF2412",""]],L=ms.map(m=>D.models[m].label);
+ const sm=(m,t,lv)=>(D.models[m].summary[t]||{levels:{}}).levels[lv];
+ const levs=T().levels,np=levs.length;
+ const W=300,H=230,P={l:40,r:14,b:34,t:34},X=i=>P.l+i*(W-P.l-P.r)/(B.length-1),Y=v=>P.t+(1-v)*(H-P.t-P.b),TW=np*W+(np-1)*18;
+ $("charthead").textContent=T().label.toUpperCase()+" · BY DIFFICULTY";
+ let s=`<svg viewBox="0 0 ${TW} ${H+6}" role="img" aria-label="${T().label}: share of problems answered correctly at each thinking budget, by model and difficulty">`;
+ levs.forEach((lv,j)=>{s+=`<g transform="translate(${j*(W+18)},0)"><text class="pt" x="${P.l}" y="16">${lv.toUpperCase()}</text>`;
+  [0,.5,1].forEach(t=>s+=`<g class="grid"><line x1="${P.l}" x2="${W-P.r}" y1="${Y(t)}" y2="${Y(t)}"/></g><text x="${P.l-6}" y="${Y(t)+4}" text-anchor="end">${t*100}%</text>`);
+  B.forEach((b,i)=>{if(i%2===0||i===B.length-1)s+=`<text x="${X(i)}" y="${H-P.b+16}" text-anchor="middle">${tickLab(b)}</text>`});
+  ms.forEach((m,mi)=>{const d=sm(m,S.task,lv);if(!d)return;const [c,da]=sty[mi]||sty[0];
+   const pts=B.map((b,i)=>[X(i),Y(d.acc[b].p_lo_hi[0])]);
+   s+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${da}" stroke-linejoin="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+   pts.forEach(([x,y],i)=>{const a=d.acc[B[i]],[p,lo,hi]=a.p_lo_hi;s+=`<g class="hit" tabindex="0" data-tip="${L[mi]} · ${T().label} · ${lv} · ${tickLab(B[i])} thinking: ${a.k} of ${a.n} correct (${Math.round(p*100)}%, 95% interval ${Math.round(lo*100)}–${Math.round(hi*100)}%)"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/><circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#050506" stroke-width="2"/></g>`});
+   if(j===np-1){const [x,y]=pts[pts.length-1];s+=`<text class="lab" x="${x-6}" y="${y+(mi?18:-10)}" text-anchor="end">${L[mi]}</text>`}});
+  s+="</g>"});
+ s+=`<text x="${TW/2}" y="${H+4}" text-anchor="middle">thinking allowed (tokens)</text></svg>`;
+ $("chart").innerHTML=s;
+ $("legend").innerHTML=ms.map((m,mi)=>{const [c,da]=sty[mi]||sty[0];return `<span><svg viewBox="0 0 28 10" aria-hidden="true"><line x1="0" x2="28" y1="5" y2="5" stroke="${c}" stroke-width="2" stroke-dasharray="${da}"/></svg>${L[mi]} · ${D.models[m].params}, ${D.models[m].quant}</span>`}).join("");
+ const tip=$("tip");$("chart").querySelectorAll(".hit").forEach(g=>{const on=e=>{tip.textContent=g.dataset.tip;tip.hidden=false;const r=(e.currentTarget.getBoundingClientRect?e.currentTarget:g).getBoundingClientRect();tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,Math.max(12,r.left-60))+"px";tip.style.top=(r.top-tip.offsetHeight-8)+"px"};g.addEventListener("mouseenter",on);g.addEventListener("focus",on);g.addEventListener("mouseleave",()=>tip.hidden=true);g.addEventListener("blur",()=>tip.hidden=true)});
+ // full table: every test, level and model
+ let t=`<thead><tr><th>Test</th><th>Model</th><th>Level</th>${B.map(b=>`<th>${tickLab(b)}</th>`).join("")}</tr></thead><tbody>`;
+ D.tasks.forEach(tk=>ms.forEach((m,mi)=>[...tk.levels,"all"].forEach(lv=>{const d=sm(m,tk.id,lv);if(!d)return;t+=`<tr><td>${tk.label}</td><td>${L[mi]}</td><td>${lv}</td>${B.map(b=>{const a=d.acc[b];return `<td title="95% interval ${Math.round(a.p_lo_hi[1]*100)}–${Math.round(a.p_lo_hi[2]*100)}%">${a.k}/${a.n}</td>`}).join("")}</tr>`})));
+ $("table").innerHTML=t+"</tbody>";
+ if(chart.once)return;chart.once=true;
+ // overview: one row per test; computed from the recorded runs
+ let o=`<thead><tr><th>Test</th>${ms.map((m,mi)=>`<th>${L[mi]}<br>no thinking</th><th>${L[mi]}<br>2,048 tokens</th>`).join("")}<th>Right earlier, wrong at 2,048</th></tr></thead><tbody>`;
+ D.tasks.forEach(tk=>{o+=`<tr><td>${tk.label}</td>`+ms.map(m=>{const d=sm(m,tk.id,"all");return d?`<td>${d.acc["0"].k}/${d.n}</td><td><b>${d.acc["2048"].k}/${d.n}</b></td>`:"<td>–</td><td>–</td>"}).join("")+`<td>${ms.map((m,mi)=>{const d=sm(m,tk.id,"all");return d?d.had_it_then_lost_it:"–"}).join(" · ")}</td></tr>`});
+ $("overview").innerHTML=o+"</tbody>";
+ const all=m=>D.models[m].problems,tot=(m,f)=>all(m).filter(f).length;
+ $("summarytext").textContent=ms.map((m,mi)=>`${L[mi]} got ${tot(m,p=>p.ok[0])} of ${all(m).length} problems right with no thinking and ${tot(m,p=>p.ok[6])} with up to 2,048 tokens.`).join(" ")+" The table gives each test; the last column counts problems the model had right at a shorter budget but got wrong at 2,048 (small model · bigger model); most of these are weak evidence, see below.";
+ // findings: every number below is computed here, never typed in by hand
+ const F=[];
+ const worse=D.tasks.filter(tk=>ms.some(m=>{const d=sm(m,tk.id,"all");return d&&d.acc["2048"].k<=d.acc["0"].k}));
+ F.push(["MORE THINKING, MORE RIGHT",worse.length?`On most tests both models did better with more thinking. Not on: ${worse.map(x=>x.label).join(", ")} (see the table).`:`On all ${D.tasks.length} tests, both models got more right with 2,048 tokens of thinking than with none.`]);
+ const lostBy=ms.map(m=>D.tasks.map(tk=>[tk.label,(sm(m,tk.id,"all")||{}).had_it_then_lost_it||0]).filter(x=>x[1]>0));
+ const lostTot=lostBy.map(x=>x.reduce((a,b)=>a+b[1],0));
+ {const lostP=ms.map(m=>all(m).filter(p=>p.ok.slice(0,6).some(x=>x)&&!p.ok[6]));
+  const once=lostP.map(x=>x.filter(p=>p.ok.slice(0,6).filter(Boolean).length===1).length);
+  const capd=lostP.map(x=>x.filter(p=>!p.natural_stop).length);
+  const strong=lostP.map(x=>x.filter(p=>p.ok[4]&&p.ok[5]));
+  F.push(["TALKING ITSELF OUT OF IT IS RARE",`Right at a shorter budget but wrong at 2,048: ${ms.map((m,mi)=>`${lostP[mi].length} of ${all(m).length} for ${L[mi]}`).join(", ")}. Most are weak evidence. In ${once.reduce((a,b)=>a+b,0)} the earlier right answer appeared at a single budget, often on questions with only a few possible answers, so it may be luck. In ${capd.reduce((a,b)=>a+b,0)} the model was still mid-thought at the ceiling, so its last answer was cut mid-deliberation. Only ${strong.reduce((a,b)=>a+b.length,0)} held the right answer at both 512 and 1,024 tokens and then lost it: ${ms.map((m,mi)=>strong[mi].map(p=>`${p.id} (${L[mi]})`).join(", ")).filter(Boolean).join(", ")}. Those are the ones to read.`])}
+ const rec=ms.map(m=>all(m).filter(p=>p.ok.slice(0,6).some((o,i)=>o&&p.ok.slice(i+1).some(x=>!x))&&p.ok[6]).length);
+ F.push(["SHORT CUTS ARE NOISY",ms.map((m,mi)=>`${L[mi]}: ${rec[mi]} problems flipped from right to wrong at some longer budget and were right again by 2,048.`).join(" ")+" Stopping a model mid-step often gives a wrong number that more thinking then fixes."]);
+ const cap=ms.map(m=>all(m).filter(p=>!p.natural_stop)),capok=cap.map(c=>c.filter(p=>p.ok[6]).length);
+ F.push(["HITTING THE CEILING IS NOT FAILING",ms.map((m,mi)=>`${L[mi]} was still thinking at 2,048 tokens on ${cap[mi].length} problems and was right on ${capok[mi]} of them.`).join(" ")]);
+ $("findings").innerHTML=F.map(([h,x])=>`<li><b>${h}</b><span>${x}</span></li>`).join("");
+ $("capnote").textContent=`Thinking was cut at 2,048 tokens: ${ms.map((m,mi)=>`${cap[mi].length} of ${all(m).length} problems for ${L[mi]}`).join(", ")} had not finished. A higher ceiling could change the hard-problem numbers.`;
+ const V=[];ms.forEach(m=>{const v=D.models[m].verification||{};if(v.arithmetic)V.push(["arith",v.arithmetic]);if(v.tasks)V.push(["tasks",v.tasks])});
+ if(V.length)$("checks").innerHTML=V.map(([k,v])=>{const p=v["3_prefix_shortcut"],d=v["4_determinism"],f=v["5_forced_vs_own_answer"];
+  const head=`${v.model} · ${k==="arith"?"arithmetic":"word, logic, code, counting"}`;
+  const inst=k==="arith"?`Token-counting failures: ${v["2_instrument_failures"].length}`:`Problems re-generated at each budget because of the "<" issue: ${v["2_repaired"].length}; of those, cuts that did not match the full run: ${v["2_repair_not_prefix"].length}. Text outside the thinking block: ${v["2_leaks"].length}`;
+  return `<li><b>${head}</b><span>Answer key re-derived independently: ${v["1_answer_key_mismatches"].length} mismatches in ${v.n}. ${inst}; unreadable answers: ${v["2_unparsed_answers"]}. Shortcut check (fresh runs stopped at the budget): ${p.checked-p.answer_mismatches.length} of ${p.checked} answers and ${p.checked-p.thinking_mismatches.length} of ${p.checked} thoughts identical. Full re-runs: ${d.filter(x=>x.same_thinking&&x.same_answers).length} of ${d.length} identical. Where it finished thinking, the forced answer matched its own written answer in ${f.agree} of ${f.natural_stops}.</span></li>`}).join("");
+ {const R=ms.map(m=>(D.models[m].verification||{}).recheck).filter(Boolean);if(R.length)$("checks").innerHTML+=R.map(r=>`<li><b>${r.model} · repaired problems re-checked</b><span>Every problem that needed re-generating at each budget was re-generated again: ${r.cuts_checked-r.failures.length} of ${r.cuts_checked} cuts across ${r.problems} problems matched in text, length and answer.${r.failures.length?" Mismatches: "+r.failures.map(f=>`${f.id} at ${f.budget}`).join(", ")+".":""}</span></li>`).join("")}
+ $("prov").textContent="Models: "+ms.map(m=>`${m} (Ollama ${D.models[m].ollama}, digest ${D.models[m].digest.slice(0,12)}…)`).join("; ")+".";
+}
+$("budget").addEventListener("input",e=>{S.b=+e.target.value;render()});
+$("prev").onclick=()=>{S.i=(S.i-1+list().length)%list().length;render()};
+$("next").onclick=()=>{S.i=(S.i+1)%list().length;render()};
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;S.model=Object.keys(D.models)[0];$("ticks").innerHTML=D.budgets.map(b=>`<span>${tickLab(b)}</span>`).join("");render()}).catch(e=>{$("expr").textContent="The recorded data could not be loaded ("+e.message+"). Reload the page to try again."});
+</script>
