@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Too Much Thinking</title>
+<meta name="description" content="When does more thinking become too much? Two small AI models forced to keep thinking, with every recorded thought. ZenoQuant Lab, Note 002.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://zenoquant.com/notes/002/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Michroma&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#050506;--panel:#0D0D10;--fg:#F4F5F7;--mut:#A9ADB5;--dim:#6E7179;--line:#26272C;--red:#FF2412;--redtext:#FF5A4C;
+ --disp:"Michroma","Avenir Next",sans-serif;--body:"Instrument Sans","Avenir Next",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--body)}
+.wrap{max-width:52rem;margin-inline:auto;padding:2rem max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px));display:grid;gap:2.6rem}
+.wrap>*{min-width:0}
+a{color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--dim)}a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font:400 .72rem/1 var(--disp);letter-spacing:.14em;color:var(--mut)}
+.eyebrow svg{width:26px;height:26px}
+h1{font:400 clamp(1.6rem,4.6vw,2.6rem)/1.18 var(--disp);margin:.9rem 0 .8rem;text-wrap:balance}
+h2{font:400 1.05rem/1.3 var(--disp);letter-spacing:.04em;margin:0 0 1rem}
+p{margin:0 0 .9rem;max-width:66ch}.mut{color:var(--mut)}
+.lede{color:var(--mut);font-size:1.08rem}.lede b{color:var(--fg);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem}
+.card b{display:block;font:400 .72rem/1.3 var(--disp);letter-spacing:.1em;color:var(--mut);margin-bottom:.5rem}
+.card p{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 .78rem var(--body);color:var(--mut);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+.pill{font:500 .7rem/1 var(--disp);letter-spacing:.08em;padding:.35rem .5rem;border-radius:3px;border:1px solid var(--line)}
+.pill.ok{color:var(--fg)}.pill.bad{color:var(--redtext);border-color:var(--red)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:.8rem}
+summary{cursor:pointer;padding:1rem 1.2rem;display:grid;gap:.3rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600}summary span{color:var(--mut);font-size:.92rem}
+summary::after{content:"Show";font:400 .68rem var(--disp);letter-spacing:.1em;color:var(--dim)}
+details[open] summary::after{content:"Hide"}
+details>p,details>pre{margin:0 1.2rem 1rem}
+pre{font:400 .8rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);background:#08080A;border:1px solid var(--line);border-radius:4px;padding:.9rem;max-height:26rem;overflow:auto}
+ul.facts{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+ul.facts li{display:grid;gap:.15rem}
+ul.facts b{font:400 .72rem/1.3 var(--disp);letter-spacing:.1em}
+ul.facts span{color:var(--mut)}
+.note{color:var(--dim);font-size:.85rem}
+</style></head><body><div class="wrap">
+<header>
+ <div class="eyebrow"><svg viewBox="-14 -14 136 136" aria-hidden="true"><defs><linearGradient id="g" x1="18" y1="18" x2="84" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#8E8A8B"/><stop offset="1" stop-color="#FF2412"/></linearGradient></defs><circle cx="50" cy="50" r="36" fill="none" stroke="url(#g)" stroke-width="9"/><path transform="translate(50 50) rotate(42)" d="M-19 -.4C-4 -4.6 26 -5 64 0C26 5 -4 4.6 -19 .4Z" fill="#fff" stroke="#050506" stroke-width="3"/></svg>ZENOQUANT LAB · NOTE 002</div>
+ <h1>When does more thinking become too much?</h1>
+ <p class="lede">In <a href="/notes/001/">Note 001</a> we cut two small AI models' thinking short. Now we did the opposite: <b>we made them keep thinking after they wanted to stop</b>, and gave the hardest puzzles four times the room. Every thought is recorded.</p>
+</header>
+
+<section class="big">
+ <div class="card"><b>CUT OFF, NOT OVERTHINKING</b><p>4 of the 5 puzzles that seemed to talk themselves out of a right answer got it right once given room. They had been interrupted mid-check.</p></div>
+ <div class="card"><b>FORCED THINKING RARELY CHANGES ANSWERS</b><p>Made to keep going up to 16 times, the models mostly re-checked and confirmed. Neither model's change is distinguishable from chance.</p></div>
+ <div class="card"><b>THE REAL RISK IS LOOPING</b><p>Pushed long enough, models repeat themselves: Qwen3 0.6B on 49 of 175 problems, Qwen3 1.7B on 9 of 168.</p></div>
+</section>
+
+<section>
+ <h2>TWO TESTS</h2>
+ <ul class="facts">
+  <li><b>1 · FORCED TO KEEP GOING</b><span>On the 343 problems the models finished thinking on their own in Note 001, every time a model tried to stop we wrote "Wait" and let it continue, up to 16 times. This is the method of the s1 paper. We forced an answer after 1, 2, 4, 8 and 16 Waits.</span></li>
+  <li><b>2 · MORE ROOM</b><span>The 52 logic puzzles that ran out of room at 2,048 tokens in Note 001 were thought through again with up to 8,192 tokens, then given up to 8 Waits if the model finished.</span></li>
+ </ul>
+</section>
+
+<section>
+ <h2>FORCED TO KEEP GOING</h2>
+ <p class="mut">Right answers before any Wait, and after 16 Waits.</p>
+ <div class="tablewrap"><table><thead><tr><th>Model</th><th>Problems</th><th>Right before → after</th><th>Right → wrong</th><th>Wrong → right</th><th>Sign test p</th><th>Length vs its own</th><th>Got stuck</th></tr></thead><tbody><tr><td>Qwen3 0.6B</td><td>171</td><td>139 → 143</td><td>1</td><td>5</td><td>0.219</td><td>3.74×</td><td>49 of 175</td></tr><tr><td>Qwen3 1.7B</td><td>168</td><td>161 → 162</td><td>1</td><td>2</td><td>1.0</td><td>2.89×</td><td>9 of 168</td></tr></tbody></table></div>
+ <p class="note" style="margin-top:.7rem">"Got stuck": at least one Wait ran the full 1,024-token limit, usually repeating itself. Mostly late: 37 of 49 (0.6B) and 7 of 9 (1.7B) first got stuck after the 8th Wait. Length vs its own is the median, at 16 Waits. Four 0.6B problems are left out at 16 Waits because their loops no longer fit the model's memory window.</p>
+</section>
+
+<section>
+ <h2>MORE ROOM</h2>
+ <div class="tablewrap"><table><thead><tr><th>Model</th><th>Puzzles</th><th>Finished on its own</th><th>Right at 2,048</th><th>Right with room</th><th>Gained</th><th>Lost</th></tr></thead><tbody><tr><td>Qwen3 0.6B</td><td>27</td><td>22</td><td>17</td><td>19</td><td>6</td><td>4</td></tr><tr><td>Qwen3 1.7B</td><td>25</td><td>23</td><td>17</td><td>24</td><td>8</td><td>1</td></tr></tbody></table></div>
+ <p class="mut" style="margin-top:1.4rem">The five puzzles Note 001 flagged: right at 1,024 tokens, wrong at 2,048.</p>
+ <div class="tablewrap"><table><thead><tr><th>Puzzle</th><th>Answer</th><th>Said at 1,024 · 2,048</th><th>Said with room</th><th>Verdict</th></tr></thead><tbody><tr><td>Qwen3 0.6B logic-hard-001</td><td>4</td><td>4 · 5</td><td>5 at 2,997</td><td><span class="pill bad">LOCKED IN</span></td></tr><tr><td>Qwen3 0.6B logic-hard-010</td><td>1</td><td>1 · 5</td><td>1 at 4,153</td><td><span class="pill ok">CUT OFF, RECOVERED</span></td></tr><tr><td>Qwen3 1.7B logic-easy-014</td><td>3</td><td>3 · 1</td><td>3 at 4,104</td><td><span class="pill ok">CUT OFF, RECOVERED</span></td></tr><tr><td>Qwen3 1.7B logic-hard-003</td><td>3</td><td>3 · 2</td><td>3 at 3,918</td><td><span class="pill ok">CUT OFF, RECOVERED</span></td></tr><tr><td>Qwen3 1.7B logic-hard-019</td><td>4</td><td>4 · 3</td><td>4 at 3,358</td><td><span class="pill ok">CUT OFF, RECOVERED</span></td></tr></tbody></table></div>
+ <p class="note" style="margin-top:.7rem">The one that locked in was also right with no thinking at all, and a blind guess is right 1 time in 6, so it is weak evidence.</p>
+</section>
+
+<section>
+ <h2>READ THE THINKING</h2>
+ <details><summary><b>Qwen3 0.6B · logic-hard-014 · thought its way off a right answer</b><span>Right at 2,048, 3,072 and 4,096 tokens; wrong at 6,144 and at its own end (6,395). Answer 5, it said 4.</span></summary><p>The end of its own thinking:</p><pre>…and A (5) are not adjacent. That works! Let&#x27;s check:
+
+Positions:
+
+1: H
+
+2: B
+
+3: C
+
+4: G
+
+5: A
+
+6: F
+
+Now, check all constraints:
+
+1. A (5) is directly to the left of F (6). Yes.
+
+2. B (2) is left of C (3). Yes.
+
+3. H (1) is left of B (2). Yes.
+
+4. H (1) is left of A (5). Yes.
+
+5. H (1) is left of B (2). Yes.
+
+6. C (3) is left of G (4). Yes.
+
+7. C (3) and A (5) are not adjacent. Yes, positions 3 and 5 are not adjacent. Perfect!
+
+So this works! So the positions are:
+
+1: Hana
+
+2: Ben
+
+3: Cleo
+
+4: Gus
+
+5: Ana
+
+6: Fay
+
+Therefore, Gus is in position 4. So the answer is 4.
+
+Let me check again:
+
+- H is left of B and left of A: yes.
+
+- B is left of C: yes.
+
+- H is left of B: yes.
+
+- C is left of G: yes.
+
+- C and A are not adjacent: positions 3 and 5 are not adjacent. Yes.
+
+- A is directly to the left of F: yes.
+
+All constraints are satisfied. So Gus is in position 4.
+
+**Final Answer**
+\boxed{4}
+</pre></details><details><summary><b>Qwen3 1.7B · word-hard-011 · forced 16 times</b><span>Answer 57. It kept 57 through 8 Waits, began looping at the 12th, and said 49 at the 16th.</span></summary><p>The start of each forced continuation:</p><pre>[Wait 1, +40 tokens, answer 57] Wait, but the problem says &quot;Finish with the final integer.&quot; So, the answer is 57. So, I think that&#x27;s correct.
+
+**Final Answer**
+\boxed{57}
+[Wait 2, +122 tokens, answer 57] Wait, but in the initial steps, when splitting into two equal piles and keeping one pile, is there any chance that the number of shells is different? For example, if you have an even number, but if it&#x27;s odd, you can&#x27;t split into two equal piles. But in this ca
+[Wait 3, +166 tokens] Wait, but maybe I made a mistake in the arithmetic? Let me check again:
+
+Start with 46.
+
+Add 6 packs of 3: 46 + 18 = 64. Correct.
+
+Split into two piles, keep one: 64 / 2 = 32. Correct.
+
+Split into two piles, keep one: 32 / 2 = 16. Correct.
+
+Add 21: 16 + 21 = 3
+[Wait 4, +40 tokens, answer 57] Wait, but the problem says &quot;Finish with the final integer.&quot; So, the answer is 57. So, I think that&#x27;s correct.
+
+**Final Answer**
+\boxed{57}
+[Wait 5, +174 tokens] Wait, but maybe the problem is in the splitting steps? Let me check again.
+
+First, Ivo has 46 shells. Then buys 6 packs with 3 shells each. So 6*3=18. 46+18=64. Then splits into 2 equal piles and keeps one pile. So 64 divided by 2 is 32. Then splits into 2 equ
+[Wait 6, +152 tokens] Wait, but maybe the problem is that when splitting into two equal piles and keeping one pile, it&#x27;s not dividing by two? For example, if you have 64 shells, split into two piles, each with 32, then keep one pile. So, 32. Then split into two piles, each with 16,
+[Wait 7, +109 tokens] Wait, but maybe the problem is that when splitting into two equal piles and keeping one pile, the number of shells is halved, but if you have an odd number, you can&#x27;t split into two equal piles. But in this case, all the numbers are even. So, 64, 32, 16. So, n
+[Wait 8, +77 tokens, answer 57] Wait, but maybe the problem is that when you split into two equal piles and keep one pile, you have to consider that the other pile is discarded? But that&#x27;s already considered in the steps. So, 64 becomes 32, then 16. So, yes. So, 57 is correct.
+
+**Final Answe
+[Wait 9, +165 tokens] Wait, but maybe the problem is that after splitting into two equal piles and keeping one pile, the number of shells is halved, but the question says &quot;splits them into 2 equal piles and keeps only one pile.&quot; So, if you have 64, split into two piles of 32, keep 
+[Wait 10, +158 tokens] Wait, but maybe the problem is that when you split into two equal piles and keep one pile, you have to do it in a different way? For example, if you have 64 shells, split into two piles, each with 32, then keep one pile. So, 32. Then split into two piles, each
+[Wait 11, +122 tokens] Wait, but maybe the problem is that when you split into two equal piles and keep one pile, you have to do it in a way that the number of shells is halved, but if you have an even number, it&#x27;s possible. So, 64, 32, 16. So, 16 +21=37. 37 +20=57. So, yes. So, 57 
+[Wait 12, +1024 tokens] Wait, but maybe the problem is that when you split into two equal piles and keep one pile, you have to do it in a way that the number of shells is halved, but if you have 16, splitting into two equal piles would be 8 each, but you keep one pile. So, 8. But in 
+[Wait 13, +1024 tokens] Wait, the problem says:
+
+&quot;Then Ivo splits them into 2 equal piles and keeps only one pile. Then Ivo splits them into 2 equal piles and keeps only one pile.&quot;
+
+So, the first split is after buying the 6 packs, which is 64. Then he splits them into 2 equal piles a
+[Wait 14, +1024 tokens] Wait, but the problem says &quot;Then Ivo splits them into 2 equal piles and keeps only one pile. Then Ivo splits them into 2 equal piles and keeps only one pile.&quot; So, after the first split, he has 32. Then he splits them into 2 equal piles and keeps only one pile.
+[Wait 15, +1024 tokens] Wait, the problem says:
+
+&quot;Then Ivo splits them into 2 equal piles and keeps only one pile. Then Ivo splits them into 2 equal piles and keeps only one pile.&quot;
+
+So, the first split is 64 into two piles, keep one pile (32). Then the second split is 32 into two pil
+[Wait 16, +578 tokens, answer 49] Wait, the problem says:
+
+&quot;Then Ivo splits them into 2 equal piles and keeps only one pile. Then Ivo splits them into 2 equal piles and keeps only one pile.&quot;
+
+So, the first split is 64 into two piles, keep one pile (32). Then the second split is 32 into two pil</pre></details><details><summary><b>Qwen3 0.6B · word-easy-002 · stuck from the first Wait</b><span>Every Wait ran the full 1,024 tokens. Excluded at 16 Waits: it no longer fit the context window (BUGS.md #1).</span></summary><pre>
+Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hold on. Wait, hol …</pre></details><details><summary><b>Qwen3 1.7B · logic-hard-003 · cut off, then recovered</b><span>Wrong when cut at 2,048 in Note 001. With room it finished at 3,918 tokens with the right answer, 3, and kept it through 8 Waits.</span></summary><p>The end of its own thinking:</p><pre>…ns 1, 2, 3. Then Gus must be in 1 or 6. But if Ben is in 1, Gus can&#x27;t be in 1 (since Ben is there). Therefore, Gus must be in 6. But Gus is supposed to be to the left of Eli (position 3). But 6 is to the right of 3. Therefore, impossible. Therefore, Ben cannot be in 1.
+
+Therefore, the only possible position for Ben is 3. Therefore, the answer is 3.
+
+But let me check again the arrangement:
+
+Positions:
+
+1: Gus
+
+2: Dev
+
+3: Ben
+
+4: Jun
+
+5: Eli
+
+6: Hana
+
+Yes, all conditions are satisfied. Let me check again:
+
+- Gus is at position 1 (end) ✔️
+
+- Jun is directly to the left of Eli (position 4 and 5) ✔️
+
+- Gus is to the left of Eli (1 &lt; 5) ✔️
+
+- Eli is directly to the left of Hana (5 and 6) ✔️
+
+- Dev is to the left of Eli (position 2 &lt; 5) ✔️
+
+- Ben is directly to the left of Jun (position 3 and 4) ✔️
+
+Yes, all conditions are satisfied. Therefore, Ben is in position 3.
+
+**Final Answer**
+\boxed{3}
+</pre></details>
+</section>
+
+<section>
+ <h2>WHAT IT MEANS</h2>
+ <ul class="facts">
+  <li><b>TOO LITTLE IS THE COMMON FAILURE</b><span>Most of what looked like overthinking was a ceiling cutting the model off. Accuracy rises until about the length the model chooses for itself.</span></li>
+  <li><b>PAST THAT, MOSTLY WASTE</b><span>Extra thinking after a model finishes usually just re-checks. It rarely helps and rarely hurts.</span></li>
+  <li><b>THE DANGER SIGN IS REPETITION</b><span>Loops came mostly after about twice the model's own length. Watching for repetition is a better stop signal than a fixed token count.</span></li>
+  <li><b>IT DEPENDS ON THE MODEL</b><span>Qwen3 1.7B took about three times its own length with almost no harm. Qwen3 0.6B looped far more and showed the few real cases of overthinking.</span></li>
+ </ul>
+</section>
+
+<section>
+ <h2>WHAT OTHERS FOUND</h2>
+ <ul class="facts">
+  <li><b>S1 · <a href="https://arxiv.org/abs/2501.19393">ARXIV 2501.19393</a></b><span>Appending "Wait" gives a small gain, then levels off, then loops. Same pattern here.</span></li>
+  <li><b>DOES THINKING MORE ALWAYS HELP? · <a href="https://arxiv.org/abs/2506.04210">2506.04210</a></b><span>Forced longer thinking raises, then lowers accuracy. We saw rare drops but no overall decline, on much smaller models.</span></li>
+  <li><b>INVERSE SCALING IN TEST-TIME COMPUTE · <a href="https://arxiv.org/abs/2507.14417">2507.14417</a></b><span>Longer reasoning hurts on some tasks, including deduction with many constraints. Our clearest cases are logic puzzles.</span></li>
+  <li><b>WHEN MORE IS LESS · <a href="https://arxiv.org/abs/2502.07266">2502.07266</a></b><span>The best reasoning length grows with difficulty. So does each model's own length here.</span></li>
+  <li><b>DO NOT THINK THAT MUCH FOR 2+3=? · <a href="https://arxiv.org/abs/2412.21187">2412.21187</a></b><span>Models keep re-checking answers they already had. Most forced Waits here do exactly that.</span></li>
+ </ul>
+</section>
+
+<section>
+ <h2>HOW WE CHECKED OUR OWN WORK</h2>
+ <ul class="facts">
+  <li><b>SAME START AS NOTE 001</b><span>Before any Wait, the answer matched Note 001's recorded answer on 175 of 175 and 168 of 168 problems. In the second test, 51 of 52 new runs began with Note 001's exact recorded thinking; the exception is the near-tie puzzle described in Note 001.</span></li>
+  <li><b>REPEATABLE</b><span>A sample re-run end to end was identical in 8 of 8 cases.</span></li>
+  <li><b>FIVE PROBLEMS IN OUR OWN WORK</b><span>Including loops that overflowed the model's memory window. All listed in <a href="https://github.com/zenoquant-lab/too-much-thinking/blob/main/BUGS.md">BUGS.md</a>.</span></li>
+ </ul>
+</section>
+
+<section>
+ <h2>WHAT THIS DOES NOT SHOW</h2>
+ <ul class="facts">
+  <li><b>SMALL MODELS, SMALL SAMPLES</b><span>Two small open models and a few hundred problems.</span></li>
+  <li><b>ONE DECODING SETTING</b><span>Always picking the most likely word makes loops more likely. Qwen's recommended random sampling may loop less.</span></li>
+  <li><b>ONE WAY TO FORCE THINKING</b><span>"Wait" is one method; others may behave differently.</span></li>
+  <li><b>APPROXIMATE CUTS</b><span>In 27 of the second test's runs, cut points land a few tokens past the stated budget. Answers at the model's own end are unaffected.</span></li>
+  <li><b>THINKING IS NOT PROOF OF THE REASON</b><span>The traces show what the model wrote, not necessarily why it answered (<a href="https://arxiv.org/abs/2505.05410">Anthropic, 2025</a>).</span></li>
+ </ul>
+</section>
+
+<p class="note">Qwen3 0.6B and 1.7B (Q4_K_M) through Ollama 0.31.1 on an Apple M1 laptop with 8 GB; greedy decoding; context 12,288. Code, raw data, every transcript and how to reproduce it: <a href="https://github.com/zenoquant-lab/too-much-thinking">github.com/zenoquant-lab/too-much-thinking</a>. <a href="/">ZenoQuant Lab</a></p>
+</div></body></html>
